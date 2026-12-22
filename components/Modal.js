@@ -11,7 +11,7 @@ export default function Modal({ open, title, onClose, children }) {
     // dark background — clicking it closes the popup
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       {/* white box — stopPropagation stops clicks inside from closing it */}
-      <div className="w-full max-w-md rounded-xl bg-white p-6" onClick={(e) => e.stopPropagation()}>
+      <div className="max-h-full w-full max-w-md overflow-y-auto rounded-xl bg-white p-6" onClick={(e) => e.stopPropagation()}>
         <h2 className="mb-4 text-xl font-semibold">{title}</h2>
         {children}
       </div>

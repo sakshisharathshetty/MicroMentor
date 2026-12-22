@@ -13,7 +13,7 @@ export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
   return (
     <div>
       <div className="overflow-x-auto">
-        <table className="mx-auto border-separate border-spacing-2">
+        <table className="mx-auto border-separate border-spacing-1 sm:border-spacing-2">
           <thead>
             <tr>
               <th></th>
@@ -28,7 +28,7 @@ export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
           <tbody>
             {TIMES.map((time) => (
               <tr key={time}>
-                <td className="pr-2 text-right text-sm text-[#6B7280]">{time}</td>
+                <td className="pr-1 text-right text-xs text-[#6B7280] sm:pr-2 sm:text-sm">{time}</td>
                 {DAYS.map((day) => {
                   const slot = day + " " + time; // e.g. "Mon 10:00"
                   const isTaken = takenSlots.includes(slot);
@@ -46,7 +46,7 @@ export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
                         aria-pressed={isSelected}
                         disabled={isTaken}
                         onClick={() => onSelect(slot)}
-                        className={`h-10 w-14 rounded-lg text-xs font-medium ${style}`}
+                        className={`h-10 w-10 sm:w-14 rounded-lg text-xs font-medium ${style}`}
                       >
                         {isTaken ? "✕" : time}
                       </button>
