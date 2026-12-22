@@ -1,7 +1,11 @@
 "use client";
+// OWNER: Sakshi — Issue #16 (Booking context)
+// Stores the booked sessions in Firebase Realtime Database.
+// Every user has their own list at bookings/<uid>/<bookingId>.
+// Any page can use it with useBookings().
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onValue, push, ref, remove, serverTimestamp, set } from "firebase/database";
+import { onValue, push, ref, remove, serverTimestamp, set, update } from "firebase/database";
 import { db } from "@/lib/firebase";
 import { useAuth } from "./AuthContext";
 
@@ -59,13 +63,18 @@ export function BookingProvider({ children }) {
     });
   }
 
+  // UPDATE: move a booking to another slot
+  async function rescheduleBooking(bookingId, newSlot) {
+    await update(ref(db, `bookings/${uid}/${bookingId}`), { slot: newSlot, createdAt: serverTimestamp() });
+  }
+
   // DELETE
   async function cancelBooking(bookingId) {
     await remove(ref(db, `bookings/${uid}/${bookingId}`));
   }
 
   return (
-    <BookingContext.Provider value={{ bookings, loading, error, addBooking, cancelBooking }}>
+    <BookingContext.Provider value={{ bookings, loading, error, addBooking, rescheduleBooking, cancelBooking }}>
       {children}
     </BookingContext.Provider>
   );
