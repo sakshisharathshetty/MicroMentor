@@ -3,6 +3,9 @@
 
 Micro-Mentor is a platform that connects learners with experienced mentors across different fields. Users can explore mentors, book learning sessions, receive personalized recommendations, and get assistance through an AI-powered chatbot.
 
+## Live Demo
+https://micro-mentor-9x69.vercel.app
+
 ## Features
 
 - **Find Mentors:** Browse mentors based on their fields, skills, and expertise.
