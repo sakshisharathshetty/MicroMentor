@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Button from "@/components/Button";
 
 export default function ChatPage() {
   const [messages, setMessages] = useState([]);
@@ -54,7 +55,7 @@ export default function ChatPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-10">
+    <div className="mx-auto flex min-h-[80vh] max-w-3xl flex-col px-4 py-10">
       <h1 className="mb-2 text-3xl font-bold">
         Micro-Mentor AI
       </h1>
@@ -63,7 +64,7 @@ export default function ChatPage() {
         Ask me to find the right mentor for your learning goals.
       </p>
 
-      <div className="flex-1 space-y-4 rounded-xl border p-4">
+      <div className="flex-1 space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-4">
         {messages.length === 0 && (
           <p className="text-gray-500">
             Try asking: Who can help me with DSA?
@@ -103,18 +104,14 @@ export default function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask something..."
-          className="min-w-0 flex-1 rounded-lg border px-4 py-3"
+          className="min-w-0 flex-1 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 outline-none focus:border-[#2563EB]"
           disabled={loading}
         />
 
-        <button
-          type="submit"
-          disabled={loading || !input.trim()}
-          className="rounded-lg bg-blue-600 px-5 py-3 text-white disabled:opacity-50"
-        >
+        <Button type="submit" disabled={loading || !input.trim()}>
           Send
-        </button>
+        </Button>
       </form>
-    </main>
+    </div>
   );
 }
