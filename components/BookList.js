@@ -1,11 +1,20 @@
 
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import LoadingSpinner from "@/components/LoadingSpinner";
 
-// Open Library reads "DSA" as something else, so search its full name instead
-const SEARCH_WORDS = { DSA: "data structures" };
+// Search using full subject names to get relevant books
+const SEARCH_WORDS = {
+  DSA: "data structures",
+  Java: "java programming",
+  DBMS: "database management",
+  "Digital Design": "digital logic design",
+  "Engineering Maths": "engineering mathematics",
+  "Building Design": "building construction",
+  Baking: "bread baking",
+};
 
 export default function BookList({ subjects = [] }) {
   const [books, setBooks] = useState([]);
@@ -29,7 +38,7 @@ export default function BookList({ subjects = [] }) {
         const results = await Promise.allSettled(
           subjects.map(async (subject) => {
             const url =
-              `https://openlibrary.org/search.json?subject=${encodeURIComponent(SEARCH_WORDS[subject] || subject)}&limit=5`;
+              `https://openlibrary.org/search.json?title=${encodeURIComponent(SEARCH_WORDS[subject] || subject)}&limit=5`;
 
             const response = await fetch(url);
 
@@ -46,7 +55,7 @@ export default function BookList({ subjects = [] }) {
           .filter((result) => result.status === "fulfilled")
           .flatMap((result) => result.value);
 
-        // Show an error only if every search failed. No matches is not an error.
+        // Show an error only if every search failed.
         if (results.every((result) => result.status === "rejected")) {
           throw new Error("Unable to fetch books. Please try again.");
         }
@@ -105,7 +114,10 @@ export default function BookList({ subjects = [] }) {
               className="flex gap-4 rounded-xl border border-gray-200 p-4 hover:shadow-md"
             >
               {book.cover_i ? (
-                <img
+                <Image
+                  unoptimized
+                  width={80}
+                  height={112}
                   src={`https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`}
                   alt={book.title || "Book cover"}
                   className="h-28 w-20 rounded object-cover"
