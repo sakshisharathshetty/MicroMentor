@@ -10,6 +10,7 @@ import Input from "@/components/Input";
 import Button from "@/components/Button";
 import GoogleButton from "@/components/GoogleButton";
 import { getAuthErrorMessage } from "@/lib/authErrors";
+import { getPageAfterLogin } from "@/lib/savedSlot";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -35,7 +36,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
       setPassword(""); // Next.js remembers this page, so do not keep the password
-      router.push("/mentors");
+      router.push(getPageAfterLogin());
     } catch (error) {
       setError(getAuthErrorMessage(error));
     }
