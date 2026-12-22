@@ -10,6 +10,7 @@ import RequireLogin from "@/components/RequireLogin";
 import EmptyState from "@/components/EmptyState";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import Button from "@/components/Button";
+import { formatSlot } from "@/lib/slotDates";
 import RescheduleModal from "@/components/RescheduleModal";
 
 function Dashboard() {
@@ -68,7 +69,7 @@ function Dashboard() {
             <div key={b.id} className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4 sm:flex-row sm:items-center">
               <div>
                 <p className="font-semibold">{b.mentorName}</p>
-                <p className="text-sm text-[#6B7280]">🗓️ {b.slot} · ₹{b.price}</p>
+                <p className="text-sm text-[#6B7280]">🗓️ {formatSlot(b.slot, b.createdAt)} · ₹{b.price}</p>
               </div>
               <div className="flex gap-3">
                 <Button variant="secondary" onClick={() => setRescheduling(b)}>

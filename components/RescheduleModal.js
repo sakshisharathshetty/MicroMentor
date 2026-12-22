@@ -8,6 +8,7 @@ import { useMentors } from "@/context/MentorContext";
 import Button from "./Button";
 import Modal from "./Modal";
 import SlotGrid from "./SlotGrid";
+import { formatSlot } from "@/lib/slotDates";
 
 export default function RescheduleModal({ booking, onClose }) {
   const { bookings, rescheduleBooking } = useBookings();
@@ -34,7 +35,7 @@ export default function RescheduleModal({ booking, onClose }) {
 
   return (
     <Modal open title={"Reschedule with " + booking.mentorName} onClose={onClose}>
-      <p className="mb-2 text-sm text-[#6B7280]">Current slot: {booking.slot}</p>
+      <p className="mb-2 text-sm text-[#6B7280]">Current slot: {formatSlot(booking.slot, booking.createdAt)}</p>
       <SlotGrid takenSlots={takenSlots} selectedSlot={newSlot} onSelect={setNewSlot} />
       {error && <p className="mt-3 text-sm text-[#DC2626]">{error}</p>}
       <div className="mt-6 flex justify-end gap-3">

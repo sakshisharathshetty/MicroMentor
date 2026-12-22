@@ -1,9 +1,15 @@
 "use client";
 
-
+import { useSyncExternalStore } from "react";
 import { DAYS, TIMES } from "@/data/mentors";
+import { formatSlot, getNextDate } from "@/lib/slotDates";
+
+const noUpdates = () => () => {};
 
 export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
+  // Today's date, read only in the browser (it is empty on the server)
+  const today = useSyncExternalStore(noUpdates, () => new Date().toDateString(), () => "");
+
   return (
     <div>
       <div className="overflow-x-auto">
@@ -12,7 +18,10 @@ export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
             <tr>
               <th></th>
               {DAYS.map((day) => (
-                <th key={day} className="text-sm text-[#6B7280]">{day}</th>
+                <th key={day} className="text-sm text-[#6B7280]">
+                  {day}
+                  <span className="block text-xs font-normal">{today && getNextDate(day, today)}</span>
+                </th>
               ))}
             </tr>
           </thead>
@@ -32,6 +41,9 @@ export default function SlotGrid({ takenSlots, selectedSlot, onSelect }) {
                   return (
                     <td key={slot}>
                       <button
+                        type="button"
+                        aria-label={`${today ? formatSlot(slot, today) : slot}, ${isTaken ? "booked" : "available"}`}
+                        aria-pressed={isSelected}
                         disabled={isTaken}
                         onClick={() => onSelect(slot)}
                         className={`h-10 w-14 rounded-lg text-xs font-medium ${style}`}

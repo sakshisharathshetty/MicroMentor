@@ -65,7 +65,7 @@ export function BookingProvider({ children }) {
 
   // UPDATE: move a booking to another slot
   async function rescheduleBooking(bookingId, newSlot) {
-    await update(ref(db, `bookings/${uid}/${bookingId}`), { slot: newSlot });
+    await update(ref(db, `bookings/${uid}/${bookingId}`), { slot: newSlot, createdAt: serverTimestamp() });
   }
 
   // DELETE

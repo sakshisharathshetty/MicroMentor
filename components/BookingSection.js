@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { useBookings } from "@/context/BookingContext";
 import { useAuth } from "@/context/AuthContext";
 import SlotGrid from "./SlotGrid";
+import { formatSlot } from "@/lib/slotDates";
 import Button from "./Button";
 import Modal from "./Modal";
 
@@ -53,7 +54,7 @@ export default function BookingSection({ mentor }) {
   return (
     <div className="rounded-xl border border-[#E5E7EB] bg-white p-6">
       <h2 className="text-2xl font-semibold">Book a 30-minute session</h2>
-      <p className="mb-4 text-sm text-[#6B7280]">Pick a free slot this week.</p>
+      <p className="mb-4 text-sm text-[#6B7280]">Pick a free slot in the next 7 days.</p>
 
       {success && (
         <div className="mb-4 rounded-lg bg-[#DCFCE7] p-3 text-sm text-[#16A34A]">
@@ -73,7 +74,7 @@ export default function BookingSection({ mentor }) {
 
       <div className="mt-6 flex items-center justify-between gap-3">
         <p className="text-sm text-[#6B7280]">
-          {selectedSlot ? "Selected: " + selectedSlot : "No slot selected"}
+          {selectedSlot ? "Selected: " + formatSlot(selectedSlot) : "No slot selected"}
         </p>
         <Button disabled={!selectedSlot || authLoading || bookingsLoading} onClick={handleBookClick}>
           Book Now · ₹{mentor.price}
@@ -82,7 +83,7 @@ export default function BookingSection({ mentor }) {
 
       <Modal open={showPopup} title="Confirm your booking" onClose={() => setShowPopup(false)}>
         <p><span className="text-[#6B7280]">Mentor:</span> {mentor.name}</p>
-        <p><span className="text-[#6B7280]">Slot:</span> {selectedSlot}</p>
+        <p><span className="text-[#6B7280]">Slot:</span> {selectedSlot && formatSlot(selectedSlot)}</p>
         <p><span className="text-[#6B7280]">Price:</span> ₹{mentor.price}</p>
         {error && <p className="mt-3 text-sm text-[#DC2626]">{error}</p>}
         <div className="mt-6 flex justify-end gap-3">
