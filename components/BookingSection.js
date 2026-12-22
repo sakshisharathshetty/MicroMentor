@@ -3,22 +3,25 @@
 // The "Book a session" box on a mentor's profile:
 // pick a slot -> confirm in a popup -> booking saved in Firebase by BookingContext.
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useBookings } from "@/context/BookingContext";
 import { useAuth } from "@/context/AuthContext";
 import SlotGrid from "./SlotGrid";
 import { formatSlot } from "@/lib/slotDates";
+import { clearSavedSlot, getSavedSlot, saveSlot } from "@/lib/savedSlot";
 import Button from "./Button";
 import Modal from "./Modal";
+
+const noUpdates = () => () => {};
 
 export default function BookingSection({ mentor }) {
   const { bookings, loading: bookingsLoading, addBooking } = useBookings();
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
 
-  const [selectedSlot, setSelectedSlot] = useState(null);
+  const [clickedSlot, setClickedSlot] = useState(null);
   const [showPopup, setShowPopup] = useState(false);
   const [success, setSuccess] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -28,8 +31,14 @@ export default function BookingSection({ mentor }) {
   const myBookedSlots = bookings.filter((b) => b.mentorId === mentor.id).map((b) => b.slot);
   const takenSlots = [...mentor.bookedSlots, ...myBookedSlots];
 
+  // The slot chosen before login (read only in the browser, it is null on the server)
+  const savedSlot = useSyncExternalStore(noUpdates, () => getSavedSlot(mentor.id), () => null);
+  const wantedSlot = clickedSlot || savedSlot;
+  const selectedSlot = takenSlots.includes(wantedSlot) ? null : wantedSlot;
+
   function handleBookClick() {
     if (!user) {
+      saveSlot(mentor.id, selectedSlot); // so we can come back to it
       router.push("/login"); // must log in before booking
       return;
     }
@@ -43,7 +52,8 @@ export default function BookingSection({ mentor }) {
     try {
       await addBooking(mentor.id, mentor.name, selectedSlot, mentor.price);
       setShowPopup(false);
-      setSelectedSlot(null);
+      clearSavedSlot();
+      setClickedSlot(null);
       setSuccess(true);
     } catch {
       setError("Could not save your booking. Please try again.");
@@ -67,7 +77,7 @@ export default function BookingSection({ mentor }) {
         takenSlots={takenSlots}
         selectedSlot={selectedSlot}
         onSelect={(slot) => {
-          setSelectedSlot(slot);
+          setClickedSlot(slot);
           setSuccess(false);
         }}
       />
@@ -83,7 +93,7 @@ export default function BookingSection({ mentor }) {
 
       <Modal open={showPopup} title="Confirm your booking" onClose={() => setShowPopup(false)}>
         <p><span className="text-[#6B7280]">Mentor:</span> {mentor.name}</p>
-        <p><span className="text-[#6B7280]">Slot:</span> {selectedSlot && formatSlot(selectedSlot)}</p>
+        <p><span className="text-[#6B7280]">Slot:</span> {wantedSlot && formatSlot(wantedSlot)}</p>
         <p><span className="text-[#6B7280]">Price:</span> ₹{mentor.price}</p>
         {error && <p className="mt-3 text-sm text-[#DC2626]">{error}</p>}
         <div className="mt-6 flex justify-end gap-3">

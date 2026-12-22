@@ -5,6 +5,7 @@
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { getAuthErrorMessage } from "@/lib/authErrors";
+import { getPageAfterLogin } from "@/lib/savedSlot";
 import Button from "./Button";
 
 export default function GoogleButton({ onError }) {
@@ -15,7 +16,7 @@ export default function GoogleButton({ onError }) {
     onError("");
     try {
       await loginWithGoogle();
-      router.push("/mentors");
+      router.push(getPageAfterLogin());
     } catch (error) {
       onError(getAuthErrorMessage(error));
     }
