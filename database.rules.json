@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".validate": "newData.hasChildren(['name', 'college'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+          "college": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "$other": { ".validate": false }
+        },
+        "$other": { ".validate": false }
+      }
+    },
+    "bookings": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "$bookingId": {
+          ".validate": "newData.hasChildren(['mentorId', 'mentorName', 'slot', 'price', 'createdAt'])",
+          "mentorId": { ".validate": "newData.isNumber()" },
+          "mentorName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+          "slot": { ".validate": "newData.isString() && newData.val().matches(/^(Mon|Tue|Wed|Thu|Fri) (10|12|15|17|19):00$/)" },
+          "price": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "createdAt": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
