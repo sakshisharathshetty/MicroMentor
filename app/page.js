@@ -1,69 +1,70 @@
-import Image from "next/image";
+"use client";
+// OWNER: Saniha — Issue #17 (Home page)
+// Landing page: hero, "How it works" and 3 featured mentors.
 
-export default function Home() {
+import Link from "next/link";
+import { mentors } from "@/data/mentors";
+import MentorCard from "@/components/MentorCard";
+
+export default function HomePage() {
+  // The 3 mentors with the highest rating
+  const featured = [...mentors].sort((a, b) => b.rating - a.rating).slice(0, 3);
+
+  const steps = [
+    { icon: "🔎", title: "Find a mentor", text: "Search by field or by your college subject." },
+    { icon: "🗓️", title: "Pick a slot", text: "Choose a free 30-minute slot, like booking a movie seat." },
+    { icon: "💡", title: "Clear your doubt", text: "Get your question answered by someone who knows it well." },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      {/* Hero section */}
+      <section className="bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-20 text-center">
+          <h1 className="text-4xl font-bold sm:text-5xl">Didn&apos;t understand it in class?</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
+            Book a quick, cheap 30-minute session with lecturers and professionals from companies like
+            Google and Microsoft, for any subject.
           </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/mentors" className="rounded-lg bg-white px-6 py-3 font-semibold text-[#2563EB]">
+              Find a Mentor
+            </Link>
+            <Link href="/register" className="rounded-lg border border-white px-6 py-3 font-semibold text-white">
+              Sign up free
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* How it works */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center text-2xl font-semibold">How it works</h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {steps.map((step) => (
+            <div key={step.title} className="rounded-xl border border-[#E5E7EB] bg-white p-6 text-center">
+              <p className="text-4xl">{step.icon}</p>
+              <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
+              <p className="mt-1 text-sm text-[#6B7280]">{step.text}</p>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* Featured mentors */}
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-semibold">Featured Mentors</h2>
+          <Link href="/mentors" className="font-medium text-[#2563EB] hover:underline">
+            See all →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((m) => (
+            <MentorCard key={m.id} mentor={m} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
